@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amway Russia - Оригинальная продукция Amway с доставкой по России</title>
+    <meta name="description" content="Оригинальная продукция Amway с доставкой по всей России. Бытовая химия, косметика, витамины и товары для дома.">
+    <meta name="keywords" content="Amway, Россия, доставка, оригинальная продукция, бытовая химия, косметика, витамины">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* CSS Variables for consistent theming */
+        :root {
+            --primary-color: #0056b3;
+            --secondary-color: #e9ecef;
+            --accent-color: #ff6b00;
+            --text-color: #333;
+            --light-text: #6c757d;
+            --border-color: #dee2e6;
+            --success-color: #28a745;
+            --white: #fff;
+            --shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: #f8f9fa;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            margin: 0 -15px;
+        }
+
+        .col {
+            padding: 0 15px;
+            flex: 1;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--primary-color);
+            color: var(--white);
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .btn:hover {
+            background-color: #004494;
+            transform: translateY(-2px);
+        }
+
+        .btn-accent {
+            background-color: var(--accent-color);
+        }
+
+        .btn-accent:hover {
+            background-color: #e05a00;
+        }
+
+        /* Header Styles */
+        .header {
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-top {
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            max-height: 60px;
+        }
+
+        .search-form {
+            display: flex;
+            max-width: 600px;
+        }
+
+        .search-form select,
+        .search-form input {
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px 0 0 4px;
+        }
+
+        .search-form button {
+            border-radius: 0 4px 4px 0;
+        }
+
+        .user-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 20px;
+        }
+
+        .action-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+        }
+
+        .action-item i {
+            font-size: 18px;
+        }
+
+        .cart-count {
+            background-color: var(--accent-color);
+            color: var(--white);
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+
+        /* Navigation */
+        .main-nav {
+            background-color: var(--primary-color);
+        }
+
+        .nav-menu {
+            display: flex;
+            justify-content: center;
+        }
+
+        .nav-item {
+            position: relative;
+        }
+
+        .nav-link {
+            display: block;
+            padding: 15px 20px;
+            color: var(--white);
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: var(--white);
+            min-width: 200px;
+            box-shadow: var(--shadow);
+            border-radius: 4px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: var(--transition);
+            z-index: 100;
+        }
+
+        .nav-item:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-item {
+            display: block;
+            padding: 10px 15px;
+            color: var(--text-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .dropdown-item:hover {
+            background-color: var(--secondary-color);
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--white);
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                        url('https://amway-in-russia.ru/images/hero-bg.jpg') center/cover no-repeat;
+            color: var(--white);
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        /* Category Section */
+        .section {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2rem;
+            color: var(--primary-color);
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .category-card {
+            background-color: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .category-image {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .category-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .category-card:hover .category-image img {
+            transform: scale(1.05);
+        }
+
+        .category-info {
+            padding: 20px;
+        }
+
+        .category-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .category-description {
+            color: var(--light-text);
+            font-size: 0.9rem;
+        }
+
+        /* Features Section */
+        .features {
+            background-color: var(--secondary-color);
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .feature-title {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #2c3e50;
+            color: var(--white);
+            padding: 50px 0 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--accent-color);
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-color);
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Loading States */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: var(--white);
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .nav-menu {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--primary-color);
+                box-shadow: var(--shadow);
+            }
+
+            .nav-menu.active {
+                display: flex;
+            }
+
+            .mobile-menu-toggle {
+                display: block;
+            }
+
+            .user-actions {
+                justify-content: center;
+                margin-top: 15px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .section {
+                padding: 40px 0;
+            }
+
+            .section-title {
+                font-size: 1.7rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .search-form {
+                flex-direction: column;
+            }
+
+            .search-form select,
+            .search-form input,
+            .search-form button {
+                width: 100%;
+                border-radius: 4px;
+                margin-bottom: 10px;
+            }
+
+            .category-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <div class="header-top">
+            <div class="container">
+                <div class="row">
+                    <div class="col">
+                        <div class="logo">
+                            <a href="/">
+                                <img src="https://amway-in-russia.ru/images/Logo_Amway_mini_1.jpg" alt="Amway Russia">
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <form class="search-form">
+                            <select>
+                                <option value="">Все категории</option>
+                                <option value="1">DISH DROPS для мытья посуды</option>
+                                <option value="2">SA8 для стирки белья</option>
+                                <option value="3">Для очистки поверхностей</option>
+                                <option value="15">NUTRILITE Витамины</option>
+                                <option value="5">ARTISTRY Косметика</option>
+                            </select>
+                            <input type="text" placeholder="Искать товары...">
+                            <button type="submit" class="btn"><i class="fas fa-search"></i></button>
+                        </form>
+                    </div>
+                    <div class="col">
+                        <div class="user-actions">
+                            <div class="action-item">
+                                <a href="/wishlist">
+                                    <i class="far fa-heart"></i>
+                                    <span>Отложенные</span>
+                                    <span class="cart-count">0</span>
+                                </a>
+                            </div>
+                            <div class="action-item">
+                                <a href="/cart">
+                                    <i class="fas fa-shopping-cart"></i>
+                                    <span>Корзина</span>
+                                    <span class="cart-count">0</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="main-nav">
+            <div class="container">
+                <button class="mobile-menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <nav>
+                    <ul class="nav-menu">
+                        <li class="nav-item">
+                            <a href="/" class="nav-link">Каталог</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="/tovary-so-skidkoj" class="nav-link">Акция</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="/novinki" class="nav-link">Новинки</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="/khity" class="nav-link">Хиты</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="/news" class="nav-link">Новости</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="/dostavka" class="nav-link">Доставка</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="/kontakty" class="nav-link">Контакты</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="/amway" class="nav-link">AMWAY</a>
+                            <ul class="dropdown-menu">
+                                <li><a href="/amway/moscow" class="dropdown-item">Москва</a></li>
+                                <li><a href="/amway/petersburg" class="dropdown-item">Санкт-Петербург</a></li>
+                                <li><a href="/amway/ekaterinburg" class="dropdown-item">Екатеринбург</a></li>
+                                <li><a href="/amway/novosibirsk" class="dropdown-item">Новосибирск</a></li>
+                                <li><a href="/amway/kazan" class="dropdown-item">Казань</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Оригинальная продукция Amway в России</h1>
+            <p>Покупайте оригинальную продукцию Amway с доставкой по выгодным ценам по всей России. Курьером по Петербургу и Москве. В другие города России доставка компанией СДЕК.</p>
+            <a href="/catalog" class="btn btn-accent">Перейти в каталог</a>
+        </div>
+    </section>
+
+    <!-- Main Categories Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Категории товаров</h2>
+            <div class="category-grid">
+                <!-- Category 1 -->
+                <div class="category-card">
+                    <div class="category-image">
+                        <img src="https://amway-in-russia.ru/components/com_jshopping/files/img_categories/Dish_Drops1.jpg" alt="DISH DROPS для мытья посуды">
+                    </div>
+                    <div class="category-info">
+                        <h3 class="category-name">DISH DROPS для мытья посуды</h3>
+                        <p class="category-description">Эффективные средства для чистоты вашей посуды</p>
+                        <a href="/dish-drops-dlya-mytya-posudy" class="btn">Смотреть товары</a>
+                    </div>
+                </div>
+                
+                <!-- Category 2 -->
+                <div class="category-card">
+                    <div class="category-image">
+                        <img src="https://amway-in-russia.ru/components/com_jshopping/files/img_categories/Nutrilite__________________________________.jpg" alt="NUTRILITE Натуральные витамины">
+                    </div>
+                    <div class="category-info">
+                        <h3 class="category-name">NUTRILITE Витамины №1</h3>
+                        <p class="category-description">Натуральные витамины для здоровья всей семьи</p>
+                        <a href="/nutrilite-naturalnye-vitaminy-no1" class="btn">Смотреть товары</a>
+                    </div>
+                </div>
+                
+                <!-- Category 3 -->
+                <div class="category-card">
+                    <div class="category-image">
+                        <img src="https://amway-in-russia.ru/components/com_jshopping/files/img_categories/__ekorat._kosmetika_blok1.jpg" alt="ARTISTRY Косметика">
+                    </div>
+                    <div class="category-info">
+                        <h3 class="category-name">ARTISTRY Косметика</h3>
+                        <p class="category-description">Премиальная косметика для ухода за кожей</p>
+                        <a href="/artistry-kosmetika-premium-klassa" class="btn">Смотреть товары</a>
+                    </div>
+                </div>
+                
+                <!-- Category 4 -->
+                <div class="category-card">
+                    <div class="category-image">
+                        <img src="https://amway-in-russia.ru/components/com_jshopping/files/img_categories/satinique-blok_1.jpg" alt="SATINIQUE Уход за волосами">
+                    </div>
+                    <div class="category-info">
+                        <h3 class="category-name">SATINIQUE для волос</h3>
+                        <p class="category-description">Профессиональный уход за волосами</p>
+                        <a href="/new-satinique" class="btn">Смотреть товары</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section features">
+        <div class="container">
+            <h2 class="section-title">Почему выбирают нас</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <h3 class="feature-title">Оригинальная продукция</h3>
+                    <p>Гарантия подлинности всех товаров Amway</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shipping-fast"></i>
+                    </div>
+                    <h3 class="feature-title">Быстрая доставка</h3>
+                    <p>Доставка по всей России курьером и СДЭК</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-ruble-sign"></i>
+                    </div>
+                    <h3 class="feature-title">Выгодные цены</h3>
+                    <p>Конкурентные цены на всю продукцию Amway</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3 class="feature-title">Поддержка 24/7</h3>
+                    <p>Консультации и помощь в выборе продукции</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h3>О компании</h3>
+                    <p>Официальный партнер Amway в России. Мы предлагаем оригинальную продукцию с гарантией качества и быстрой доставкой по всей стране.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-vk"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Категории</h3>
+                    <ul class="footer-links">
+                        <li><a href="/dish-drops-dlya-mytya-posudy">DISH DROPS</a></li>
+                        <li><a href="/sa8-dlya-stirki-belya-i-vyvedeniya-pyaten">SA8 для стирки</a></li>
+                        <li><a href="/nutrilite-naturalnye-vitaminy-no1">NUTRILITE Витамины</a></li>
+                        <li><a href="/artistry-kosmetika-premium-klassa">ARTISTRY Косметика</a></li>
+                        <li><a href="/new-satinique">SATINIQUE для волос</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Помощь</h3>
+                    <ul class="footer-links">
+                        <li><a href="/dostavka">Доставка и оплата</a></li>
+                        <li><a href="/vozvrat">Возврат товара</a></li>
+                        <li><a href="/faq">Частые вопросы</a></li>
+                        <li><a href="/kontakty">Контакты</a></li>
+                        <li><a href="/news">Новости</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Контакты</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-phone"></i> 8 (800) 123-45-67</li>
+                        <li><i class="fas fa-envelope"></i> info@amway-russia.ru</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Москва, ул. Примерная, 15</li>
+                        <li><i class="fas fa-clock"></i> Пн-Пт: 9:00-20:00</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 Amway Russia. Все права защищены. <a href="/privacy">Политика конфиденциальности</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.querySelector('.mobile-menu-toggle').addEventListener('click', function() {
+            document.querySelector('.nav-menu').classList.toggle('active');
+        });
+
+        // Simple cart functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Update cart counts (in a real app, this would come from backend)
+            const cartCounts = document.querySelectorAll('.cart-count');
+            cartCounts.forEach(count => {
+                // Simulate having items in cart
+                count.textContent = Math.floor(Math.random() * 5);
+            });
+            
+            // Search form submission
+            const searchForm = document.querySelector('.search-form');
+            searchForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const searchTerm = this.querySelector('input[type="text"]').value;
+                if (searchTerm.trim() !== '') {
+                    // In a real app, this would redirect to search results
+                    alert(`Поиск: ${searchTerm}`);
+                }
+            });
+            
+            // Add to cart buttons
+            const addToCartButtons = document.querySelectorAll('.btn');
+            addToCartButtons.forEach(button => {
+                if (button.textContent === 'Смотреть товары') {
+                    button.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        // In a real app, this would add to cart via AJAX
+                        const productName = this.closest('.category-info').querySelector('.category-name').textContent;
+                        alert(`Товар "${productName}" добавлен в корзину`);
+                        
+                        // Update cart count
+                        const cartCounts = document.querySelectorAll('.cart-count');
+                        cartCounts.forEach(count => {
+                            count.textContent = parseInt(count.textContent) + 1;
+                        });
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
